@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Requisição</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- NAVBAR -->
+    <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Detalhes da Requisição</h1>
+        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded">Sair</button>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="max-w-5xl mx-auto p-6">
+
+        <!-- Título carregado dinamicamente -->
+        <h2 id="tituloRequisicao" class="text-2xl font-bold text-gray-700 mb-6"></h2>
+
+        <!-- FORMULÁRIO DAS ETAPAS -->
+        <div class="bg-white p-6 rounded-xl shadow space-y-6">
+
+            <!-- Envio para cotação -->
+            <div>
+                <label class="font-semibold">Data enviada para cotação</label>
+                <input id="data_enviado_cotacao" type="date" class="w-full p-2 border rounded mt-1">
+            </div>
+
+            <!-- Valor estimado -->
+            <div>
+                <label class="font-semibold">Valor estimado (R$)</label>
+                <input id="valor_estimativo" type="number" class="w-full p-2 border rounded mt-1">
+            </div>
+
+            <!-- Ficha e Banco -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <label class="font-semibold">Data solicitada ficha/banco</label>
+                    <input id="data_solicitado_ficha_banco" type="date" class="w-full p-2 border rounded mt-1">
+                </div>
+
+                <div>
+                    <label class="font-semibold">Data recebida ficha/banco</label>
+                    <input id="data_recebido_ficha_banco" type="date" class="w-full p-2 border rounded mt-1">
+                </div>
+
+            </div>
+
+            <!-- Requisição gerada -->
+            <div>
+                <label class="font-semibold">Data de geração da requisição</label>
+                <input id="data_requisicao_gerada" type="date" class="w-full p-2 border rounded mt-1">
+            </div>
+
+            <!-- Envio e recebimento pela compras -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div>
+                    <label class="font-semibold">Data enviada para compras</label>
+                    <input id="data_enviada_para_compras" type="date" class="w-full p-2 border rounded mt-1">
+                </div>
+
+                <div>
+                    <label class="font-semibold">Data recebida pela compras</label>
+                    <input id="data_recebida_compras" type="date" class="w-full p-2 border rounded mt-1">
+                </div>
+
+            </div>
+
+            <!-- Processo -->
+            <h3 class="text-xl font-bold mt-8 text-gray-700">Dados do Processo</h3>
+
+            <div>
+                <label class="font-semibold">Número do processo</label>
+                <input id="numero_processo" class="w-full p-2 border rounded mt-1">
+            </div>
+
+            <div>
+                <label class="font-semibold">Data de início do processo</label>
+                <input id="data_inicio_processo" type="date" class="w-full p-2 border rounded mt-1">
+            </div>
+
+            <div>
+                <label class="font-semibold">Tipo de Processo</label>
+                <select id="tipo_processo" class="w-full p-2 border rounded mt-1">
+                    <option value="">Selecione</option>
+                    <option value="pregao_comum">Pregão Comum</option>
+                    <option value="requisicao_ordinaria">Requisição Ordinária</option>
+                    <option value="requisicao_estimada">Requisição Estimada</option>
+                    <option value="registro_de_precos">Registro de Preços</option>
+                </select>
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="flex flex-wrap gap-4 mt-6">
+
+                <button onclick="salvarEtapas()"
+                    class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded">
+                    Salvar Etapas
+                </button>
+
+                <!-- BOTÃO DE PDF -->
+                <button onclick="gerarPDF()"
+                    class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded">
+                    Gerar PDF da Requisição
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- OBSERVAÇÕES -->
+        <div class="bg-white p-6 rounded-xl shadow mt-10">
+
+            <h3 class="text-xl font-bold mb-4 text-gray-700">Observações</h3>
+
+            <textarea id="novaObservacao"
+                class="w-full p-3 border rounded mb-4"
+                placeholder="Digite uma observação..."></textarea>
+
+            <button onclick="adicionarObservacao()"
+                class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded">
+                Adicionar Observação
+            </button>
+
+            <ul id="listaObservacoes" class="mt-6 space-y-4"></ul>
+        </div>
+
+    </div>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+
+    <!-- Inicialização Firebase -->
+    <script src="./js/firebase-init.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <!-- PDFMAKE (Biblioteca obrigatória para PDF) -->
+    <script src="./js/pdfmake.min.js"></script>
+    <script src="./js/vfs_fonts.js"></script>
+
+    <!-- Scripts da requisição -->
+    <script src="./js/requisicao-detalhe.js"></script>
+    <script src="./js/requisicao-pdf.js"></script>
+
+</body>
+</html>

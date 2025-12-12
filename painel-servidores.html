@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Produção por Servidor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Painel de Produção por Servidor</h1>
+
+        <div class="flex gap-4">
+            <a href="dashboard.html" class="bg-gray-600 px-4 py-1 rounded hover:bg-gray-700">
+                Voltar
+            </a>
+
+            <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded">
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-6">
+
+        <h2 class="text-2xl font-bold text-gray-700 mb-6">
+            Comparativo de Desempenho dos Servidores
+        </h2>
+
+        <!-- Ranking -->
+        <div class="bg-white p-6 rounded-xl shadow mb-10">
+            <h3 class="text-xl font-bold text-gray-700 mb-4">Ranking Geral</h3>
+
+            <table class="w-full">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="p-3 text-left">Servidor</th>
+                        <th class="p-3 text-left">Total de Requisições</th>
+                        <th class="p-3 text-left">Tempo Médio (dias)</th>
+                        <th class="p-3 text-left">% de Atrasos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaRanking"></tbody>
+            </table>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="bg-white p-6 rounded-xl shadow mb-10">
+            <h3 class="text-xl font-bold text-gray-700 mb-4">
+                Total de Requisições por Servidor
+            </h3>
+            <canvas id="graficoTotal"></canvas>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow mb-10">
+            <h3 class="text-xl font-bold text-gray-700 mb-4">
+                Tempo Médio de Tramitação
+            </h3>
+            <canvas id="graficoTempo"></canvas>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow mb-10">
+            <h3 class="text-xl font-bold text-gray-700 mb-4">
+                Percentual de Atrasos
+            </h3>
+            <canvas id="graficoAtrasos"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+
+    <script src="./js/firebase-init.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/painel-servidores.js"></script>
+
+</body>
+</html>

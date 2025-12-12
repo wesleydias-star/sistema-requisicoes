@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Requisições</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Sistema de Requisições</h1>
+        <div>
+            <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-4 py-1 rounded">
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-6">
+
+        <!-- Boas-vindas -->
+        <h2 id="tituloUsuario" class="text-2xl font-bold mb-6 text-gray-700"></h2>
+
+        <!-- Indicadores Principais -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+
+            <div class="bg-white shadow-md p-6 rounded-xl text-center">
+                <h3 class="text-gray-600">Requisições Criadas</h3>
+                <p id="cardTotalReq" class="text-3xl font-bold text-blue-700">0</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded-xl text-center">
+                <h3 class="text-gray-600">Em Andamento</h3>
+                <p id="cardEmAndamento" class="text-3xl font-bold text-yellow-600">0</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded-xl text-center">
+                <h3 class="text-gray-600">Finalizadas</h3>
+                <p id="cardFinalizadas" class="text-3xl font-bold text-green-600">0</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded-xl text-center">
+                <h3 class="text-gray-600">Atrasadas</h3>
+                <p id="cardAtrasadas" class="text-3xl font-bold text-red-500">0</p>
+            </div>
+
+        </div>
+
+        <!-- Área Administrativa -->
+        <div id="areaAdmin" class="hidden">
+
+            <h3 class="text-xl font-bold mb-4 text-gray-700">Indicadores Gerais do Sistema</h3>
+
+            <div class="bg-white p-6 rounded-xl shadow-md mb-10">
+                <canvas id="graficoRequisicoes"></canvas>
+            </div>
+
+            <!-- Botões administrativos -->
+            <div class="flex flex-wrap gap-4 mb-12">
+
+                <a href="admin-usuarios.html"
+                    class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">
+                    Gerenciar Usuários
+                </a>
+
+                <a href="configuracoes.html"
+                    class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800">
+                    Configurações do Firebase
+                </a>
+
+                <a href="prazos.html"
+                    class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800">
+                    Configurar Prazos
+                </a>
+
+                <a href="relatorios.html"
+                    class="bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-800">
+                    Relatórios
+                </a>
+
+                <!-- BOTÃO CORRECTO DO PAINEL DE SERVIDORES -->
+                <a href="painel-servidores.html"
+                    class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">
+                    Painel de Produção por Servidor
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Gráficos Avançados -->
+        <div id="graficosAvancados" class="hidden space-y-10 mt-10">
+
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4 text-gray-700">Requisições por Tipo de Processo</h3>
+                <canvas id="graficoTipos"></canvas>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4 text-gray-700">Volume Mensal de Requisições</h3>
+                <canvas id="graficoMensal"></canvas>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="text-xl font-bold mb-4 text-gray-700">Desempenho por Servidor</h3>
+                <canvas id="graficoServidores"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Últimas Requisições -->
+        <h3 class="text-xl font-bold mt-12 mb-4 text-gray-700">Últimas Requisições</h3>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="p-3 text-left">Título</th>
+                        <th class="p-3 text-left">Status</th>
+                        <th class="p-3 text-left">Data</th>
+                        <th class="p-3 text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaRecentes"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+
+    <!-- Inicialização -->
+    <script src="./js/firebase-init.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <!-- Dashboard logic -->
+    <script src="./js/dashboard.js"></script>
+
+</body>
+
+</html>
